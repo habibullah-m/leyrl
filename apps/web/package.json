@@ -1,0 +1,41 @@
+{
+  "name": "web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "serve": "vite preview",
+    "start": "vite",
+    "check-types": "vite build && tsc --noEmit",
+    "dev:bare": "vite dev",
+    "env:generate": "varlock codegen"
+  },
+  "dependencies": {
+    "@leyrl/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-router": "^1.170.46",
+    "better-auth": "catalog:",
+    "lucide-react": "catalog:",
+    "next-themes": "catalog:",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@leyrl/config": "workspace:*",
+    "@tanstack/react-router-devtools": "^1.167.3",
+    "@tanstack/router-plugin": "^1.169.0",
+    "@types/node": "catalog:",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "catalog:",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  }
+}
