@@ -20,6 +20,7 @@ export function createAuth(
       provider: "sqlite",
       schema,
     }),
+    user: { additionalFields: { accountType: { type: "string", required: false, defaultValue: "shopper", input: true } } },
     trustedOrigins: [
       env.CORS_ORIGIN,
       ...desktopOrigins,

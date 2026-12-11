@@ -3,6 +3,8 @@ import { Stack } from "expo-router";
 import { HeroUINativeProvider } from "heroui-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
+import { StripeProvider } from "@stripe/stripe-react-native";
+import * as Linking from "expo-linking";
 
 import { AppThemeProvider } from "@/contexts/app-theme-context";
 
@@ -24,9 +26,14 @@ export default function Layout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <KeyboardProvider>
         <AppThemeProvider>
+          <StripeProvider
+            publishableKey={process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY!}
+            urlScheme={Linking.createURL("/--/")}
+          >
           <HeroUINativeProvider>
             <StackLayout />
           </HeroUINativeProvider>
+          </StripeProvider>
         </AppThemeProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>

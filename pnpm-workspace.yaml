@@ -20,3 +20,17 @@ catalog:
   tailwindcss: ^4.3.5
   "@better-auth/expo": 1.7.30
   drizzle-orm: 1.0.0-rc.6
+permissions:
+  "@tanstack/react-router":
+    skills: [router-query]
+  "@tanstack/router-plugin":
+    skills: true
+  drizzle-kit:
+    skills: true
+  tsdown:
+    skills: true
+  varlock:
+    skills: true
+skills:
+  dirs:
+    - .agent/skills

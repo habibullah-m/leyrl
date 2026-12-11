@@ -9,10 +9,13 @@
     "env:generate": "varlock codegen"
   },
   "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
     "@leyrl/auth": "workspace:*",
     "@leyrl/db": "workspace:*",
     "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
     "hono": "^5.0.0",
+    "stripe": "^23.3.0",
     "varlock": "catalog:",
     "zod": "catalog:"
   },
