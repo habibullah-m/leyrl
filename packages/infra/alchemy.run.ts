@@ -25,6 +25,7 @@ export const server = Cloudflare.Worker("server", {
     STRIPE_WEBHOOK_SECRET: Config.Redacted("STRIPE_WEBHOOK_SECRET"),
   },
   dev: {
+    host: "0.0.0.0",
     port: 3000,
   },
 });

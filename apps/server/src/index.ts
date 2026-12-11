@@ -1,13 +1,16 @@
+// apps/server/src/index.ts
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { logger } from "hono/logger";
 
 import { ENV } from "./env.server";
+import { handleStripeWebhook } from "./lib/stripe";
 import { seller } from "./routes/seller";
-import { createAuth } from "./services";
+import { shop } from "./routes/shop";
+import { createAuth, getDb } from "./services";
 
-const app = new Hono<{Bindings: typeof ENV}>();
+const app = new Hono();
 
 app.use(logger());
 app.use(
@@ -22,6 +25,9 @@ app.use(
 
 app.on(["POST", "GET"], "/api/auth/*", async (c) => (await createAuth()).handler(c.req.raw));
 
+// Stripe calls this directly; it needs the raw body, so it stays outside the typed routes.
+app.post("/api/stripe/webhook", (c) => handleStripeWebhook(c.req.raw, getDb()));
+
 app.get("/", (c) => c.text("OK"));
 
 app.onError((err, c) => {
@@ -32,8 +38,8 @@ app.onError((err, c) => {
   return c.json({ error: "Something went wrong" }, 500);
 });
 
-// Typed routes for the hc client. Add shopper routes with another .route() here.
-const routes = app.route("/api/seller", seller);
+// Typed routes for the hc clients (web and native).
+const routes = app.route("/api/seller", seller).route("/api/shop", shop);
 
 export type AppType = typeof routes;
 export default app;
