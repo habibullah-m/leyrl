@@ -6,6 +6,7 @@ import Header from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "../index.css";
+import { TooltipProvider } from "@leyrl/ui/components/tooltip";
 
 export interface RouterAppContext {}
 
@@ -41,12 +42,11 @@ function RootComponent() {
         storageKey="vite-ui-theme"
       >
         <div className="grid grid-rows-[auto_1fr] h-svh">
-          <Header />
-          <Outlet />
+          <TooltipProvider><Outlet /></TooltipProvider>
         </div>
         <Toaster richColors />
       </ThemeProvider>
-      <TanStackRouterDevtools position="bottom-left" />
+      <TanStackRouterDevtools position="bottom-right" />
     </>
   );
 }
